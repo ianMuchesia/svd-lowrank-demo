@@ -8,17 +8,17 @@
         "reconstruction_error": 189.95211791992188
     },
     "speed_original": {
-        "mean_time_sec": 0.579951337300281,
-        "std_time_sec": 0.03414735633009235,
-        "min_time_sec": 0.4841096670006664,
+        "mean_time_sec": 0.5416659235999759,
+        "std_time_sec": 0.0736932052670128,
+        "min_time_sec": 0.36257780699997966,
         "n_runs": 10,
         "batch_size": 1,
         "seq_len": 256
     },
     "speed_svd": {
-        "mean_time_sec": 0.49698086920006973,
-        "std_time_sec": 0.09259516271623082,
-        "min_time_sec": 0.36350180599947635,
+        "mean_time_sec": 0.4707470382999418,
+        "std_time_sec": 0.07814406489024045,
+        "min_time_sec": 0.3471317939997789,
         "n_runs": 10,
         "batch_size": 1,
         "seq_len": 256
@@ -33,7 +33,7 @@
         "perplexity": 744.4843858757187,
         "total_tokens": 256
     },
-    "speedup": 1.1669490180452196,
+    "speedup": 1.1506517928528046,
     "loss_delta": 4.495415687561035,
     "Compression_ratio": "12.28x fewer params"
 }
