@@ -66,6 +66,21 @@ def evaluate_compression(weight_matrix:np.ndarray,rank:int)->dict:
     }
     
     
+def evaluate_compression_multi(layer_shapes_and_ranks: list)->dict:
+    
+    total_original = sum(m*n for m,n,k in layer_shapes_and_ranks)
+    
+    total_compressed = sum(compressed_parameter_count(m,n,k) for m,n,k in layer_shapes_and_ranks)
+    
+    print("w arrived here")
+    
+    return {
+        "original_params": total_original,
+        "compressed_params": total_compressed,
+        "compression_ratio": total_original / total_compressed,
+        "params_saved": total_original - total_compressed,
+    }
+    
     
     
     
@@ -213,5 +228,56 @@ def run_full_evaluation(
     with open(results_path, "w") as f:
         json.dump(summary_json, f, indent=4)
     print(f"[{rank}] Saved results to {results_path}")
+    
+    return summary_json
+
+
+
+def run_full_evaluation_multilayer(
+    original_model,
+    svd_model,
+    layer_shapes_and_ranks: list,   # [(m, n, k), ...] one tuple per compressed layer
+    val_dataloader: DataLoader,
+    sample_input_batch: torch.Tensor,
+    device,
+    results_path
+) -> dict:
+    print(f"=== Compression ===")
+    compression_results = evaluate_compression_multi(layer_shapes_and_ranks)
+    for k, v in compression_results.items():
+        print(f"  {k}: {v}")
+
+    print("\n=== Inference speed: original ===")
+    orig_speed = measure_inference_time(original_model, sample_input_batch, device)
+
+    print("\n=== Inference speed: SVD ===")
+    svd_speed = measure_inference_time(svd_model, sample_input_batch, device)
+
+    print("\n=== Validation loss: original ===")
+    orig_loss = evaluate_validation_loss(original_model, val_dataloader, device)
+
+    print("\n=== Validation loss: SVD ===")
+    svd_loss = evaluate_validation_loss(svd_model, val_dataloader, device)
+
+    speedup = orig_speed["mean_time_sec"] / svd_speed["mean_time_sec"]
+    loss_delta = svd_loss["cross_entropy_loss"] - orig_loss["cross_entropy_loss"]
+
+    summary = {
+            "compression": compression_results,
+            "speed_original": orig_speed,
+            "speed_svd": svd_speed,
+            "loss_original": orig_loss,
+            "loss_svd": svd_loss,
+            "speedup": speedup,
+            "loss_delta": loss_delta,
+            "Compression_ratio": f"{compression_results['compressed_ratio']:.2f}x fewer params"
+        }
+    summary_json = _to_jsonable(summary)
+    if not isinstance(summary_json, dict):
+        raise TypeError("Serialized summary must be a dictionary")
+    
+    with open(results_path, "w") as f:
+        json.dump(summary_json, f, indent=4)
+    print(f" Saved results to {results_path}")
     
     return summary_json
