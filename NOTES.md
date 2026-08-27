@@ -83,7 +83,5 @@ The compression tradeoff plot has a "hockey stick" shape — and that shape is t
 
 - **Compression ratios up to ~6× (rank ≥ 100):** perplexity stays low and stable. The model still generates coherent text. The top singular values carry the bulk of the network's knowledge, so keeping them is enough.
 - **Beyond ~6× (rank ≤ 25, ~24× compression):** perplexity spikes sharply. Text generation breaks down.
-
-**Why it collapses:** when rank drops too low, we start throwing away singular values that contain actual learned structure — not just noise. The remaining singular values can't reconstruct the network's knowledge with enough fidelity, so the layer's output becomes meaningless to the next layer.
-
-The elbow of the hockey stick is the practical answer to "what rank should I use?" — it's the point where you're still getting most of the compression benefit without meaningfully hurting model quality.
+- **Why it collapses:** when rank drops too low, we start throwing away singular values that contain actual learned structure — not just noise. The remaining singular values can't reconstruct the network's knowledge with enough fidelity, so the layer's output becomes meaningless to the next layer.
+- **The elbow of the hockey stick** is the practical answer to "what rank should I use?" — it's the point where you're still getting most of the compression benefit without meaningfully hurting model quality.
