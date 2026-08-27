@@ -77,3 +77,13 @@ The reason: a random matrix has no structure. Every direction in the input space
 **A trained weight matrix is the opposite.** After training, a few singular values become very large (the model concentrated its learned knowledge into a small number of dominant patterns), and the rest drop off sharply. That steep drop is what the elbow in the spectrum captures — it tells you where "signal" ends and "noise" begins.
 
 **The practical lesson:** always run SVD analysis on a *trained* weight matrix, not a random one. Loading from a checkpoint (e.g. GPT-2's `c_attn` layer) gives you the real spectrum with a visible elbow that tells you what rank to truncate at.
+
+## 7. Reading the Compression vs Perplexity Tradeoff
+The compression tradeoff plot has a "hockey stick" shape — and that shape is the key insight.
+
+- **Compression ratios up to ~6× (rank ≥ 100):** perplexity stays low and stable. The model still generates coherent text. The top singular values carry the bulk of the network's knowledge, so keeping them is enough.
+- **Beyond ~6× (rank ≤ 25, ~24× compression):** perplexity spikes sharply. Text generation breaks down.
+
+**Why it collapses:** when rank drops too low, we start throwing away singular values that contain actual learned structure — not just noise. The remaining singular values can't reconstruct the network's knowledge with enough fidelity, so the layer's output becomes meaningless to the next layer.
+
+The elbow of the hockey stick is the practical answer to "what rank should I use?" — it's the point where you're still getting most of the compression benefit without meaningfully hurting model quality.

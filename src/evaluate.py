@@ -249,15 +249,27 @@ def run_full_evaluation_multilayer(
 
     print("\n=== Inference speed: original ===")
     orig_speed = measure_inference_time(original_model, sample_input_batch, device)
+    for k, v in orig_speed.items():
+            print(f"  {k}: {v}")
+    
 
     print("\n=== Inference speed: SVD ===")
     svd_speed = measure_inference_time(svd_model, sample_input_batch, device)
+    for k, v in svd_speed.items():
+            print(f"  {k}: {v}")
+    
 
     print("\n=== Validation loss: original ===")
     orig_loss = evaluate_validation_loss(original_model, val_dataloader, device)
+    for k, v in orig_loss.items():
+            print(f"  {k}: {v}")
+    
 
     print("\n=== Validation loss: SVD ===")
     svd_loss = evaluate_validation_loss(svd_model, val_dataloader, device)
+    for k, v in svd_loss.items():
+            print(f"  {k}: {v}")
+    
 
     speedup = orig_speed["mean_time_sec"] / svd_speed["mean_time_sec"]
     loss_delta = svd_loss["cross_entropy_loss"] - orig_loss["cross_entropy_loss"]
@@ -270,7 +282,7 @@ def run_full_evaluation_multilayer(
             "loss_svd": svd_loss,
             "speedup": speedup,
             "loss_delta": loss_delta,
-            "Compression_ratio": f"{compression_results['compressed_ratio']:.2f}x fewer params"
+            # "Compression_ratio": f"{compression_results['compressed_ratio']:.2f}x fewer params"
         }
     summary_json = _to_jsonable(summary)
     if not isinstance(summary_json, dict):

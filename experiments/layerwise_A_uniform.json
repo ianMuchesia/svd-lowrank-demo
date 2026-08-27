@@ -1,0 +1,36 @@
+{
+    "compression": {
+        "original_params": 28311552,
+        "compressed_params": 4609200,
+        "compression_ratio": 6.142400416558188,
+        "params_saved": 23702352
+    },
+    "speed_original": {
+        "mean_time_sec": 0.374606317800135,
+        "std_time_sec": 0.00820224485410295,
+        "min_time_sec": 0.3644374310024432,
+        "n_runs": 10,
+        "batch_size": 1,
+        "seq_len": 256
+    },
+    "speed_svd": {
+        "mean_time_sec": 0.31682651870032713,
+        "std_time_sec": 0.0027952459661274463,
+        "min_time_sec": 0.3129908160008199,
+        "n_runs": 10,
+        "batch_size": 1,
+        "seq_len": 256
+    },
+    "loss_original": {
+        "cross_entropy_loss": 2.117276191711426,
+        "perplexity": 8.308475943207567,
+        "total_tokens": 256
+    },
+    "loss_svd": {
+        "cross_entropy_loss": 9.529989242553711,
+        "perplexity": 13766.4429914379,
+        "total_tokens": 256
+    },
+    "speedup": 1.1823704636115366,
+    "loss_delta": 7.412713050842285
+}
